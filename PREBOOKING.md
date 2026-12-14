@@ -38,7 +38,7 @@ same email -> `claim_prebookings()` creates `user_courses` rows.
 ## Test in Razorpay test mode before going live
 
 - Buy Module 1 only -> `prebookings` row goes `pending` -> `paid`.
-- Select 6 modules -> charged exactly 1499, `course_ids` has 8 entries.
+- Select all 3 modules -> charged exactly 799 (bundle), `course_ids` has 3 entries.
 - Sign up with the same email (confirm it) -> `claim_prebookings()` returns 1, `user_courses` has the rows, status `claimed`.
 - Sign up with a different email -> nothing is claimed.
 - Pay, then close the tab before the success screen -> the webhook should still flip it to `paid`
@@ -64,4 +64,4 @@ I could read `schema.sql` and the README but not `lms.js`, `api-routes.js`, `ver
 - If `package.json` has `"type": "module"` or not, the `.mjs` files work either way. No new dependencies are needed.
 - `razorpay-webhook.mjs` relies on `config.api.bodyParser = false` to get the raw body. If Razorpay's test webhook
   fails the signature check, the normal flow still works through `/api/prebook-verify`; only the closed-tab backup is affected.
-- Bundle buyers get `user_courses` rows for m1-m8 with no per-course `purchased_price`.
+- Bundle buyers get `user_courses` rows for m1-m3 with no per-course `purchased_price`.

@@ -236,9 +236,9 @@ GRANT EXECUTE ON FUNCTION get_my_owned_module_ids(UUID) TO authenticated;
 -- ============================================
 -- 6. Example: mark up an existing course + its modules for a-la-carte sale
 -- ============================================
--- UPDATE courses SET price = 1499.00 WHERE title = 'AICreator';
+-- UPDATE courses SET price = 799.00 WHERE title = 'AICreator-Learn AI Content Creation';
 -- UPDATE course_modules SET price = 299.00, is_purchasable_standalone = true
---     WHERE course_id = (SELECT id FROM courses WHERE title = 'AICreator');
+--     WHERE course_id = (SELECT id FROM courses WHERE title = 'AICreator-Learn AI Content Creation');
 
 -- ============================================
 -- USEFUL QUERIES

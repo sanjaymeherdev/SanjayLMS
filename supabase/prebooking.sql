@@ -3,22 +3,17 @@
 -- Safe to re-run: uses IF NOT EXISTS / ON CONFLICT where possible.
 -- ============================================
 
--- 1) Key that the landing page uses to refer to each course (m1..m8, full)
+-- 1) Key that the landing page uses to refer to each course (m1..m3, full)
 ALTER TABLE courses ADD COLUMN IF NOT EXISTS prebook_key VARCHAR(10) UNIQUE;
 
 -- 2) One course row per AICreator module + one row for the bundle price.
 --    is_active = false keeps them out of the student catalog until content is live.
---    The 'full' row is only used for its price; buyers of the bundle receive m1..m8.
+--    The 'full' row is only used for its price; buyers of the bundle receive m1..m3.
 INSERT INTO courses (title, description, price, required_tier, is_active, prebook_key) VALUES
-  ('AICreator Module 1 — Client-Ready AI Images: Generate, Then Fix by Hand',            'Prebooked module. Lessons are added as they go live.', 299,  'basic', false, 'm1'),
-  ('AICreator Module 2 — Avatars, Voice Cloning & Lipsync: The Free Stack',             'Prebooked module. Lessons are added as they go live.', 299,  'basic', false, 'm2'),
-  ('AICreator Module 3 — 2D Animation & Motion Graphics: Template + Code',              'Prebooked module. Lessons are added as they go live.', 299,  'basic', false, 'm3'),
-  ('AICreator Module 4 — 3D Product Animation: Template-First, No 3D Background Needed','Prebooked module. Lessons are added as they go live.', 299,  'basic', false, 'm4'),
-  ('AICreator Module 5 — Wedding & Event Invites, Cards + a Template Store You Can Sell From','Prebooked module. Lessons are added as they go live.', 299, 'basic', false, 'm5'),
-  ('AICreator Module 6 — Long-Form AI Film: Lock Consistency in Images, Then Animate',  'Prebooked module. Lessons are added as they go live.', 299,  'basic', false, 'm6'),
-  ('AICreator Module 7 — Storyboard → Edit → Deliver: Professional Editing',            'Prebooked module. Lessons are added as they go live.', 299,  'basic', false, 'm7'),
-  ('AICreator Module 8 — Build Your Own Free AI Tool: APIs, Web App, Deployment',       'Prebooked module. Lessons are added as they go live.', 299,  'basic', false, 'm8'),
-  ('AICreator — Full Package (all 8 modules)',                                          'Bundle price row. Buyers receive Modules 1-8.',        1499, 'basic', false, 'full')
+  ('AICreator Module 1 — Client-Ready AI Images: Generate, Then Fix by Hand',                    'Prebooked module. Lessons are added as they go live.', 299, 'basic', false, 'm1'),
+  ('AICreator Module 2 — AI Marketing, Shorts & Professional Editing: Storyboard → Edit → Deliver','Prebooked module. Lessons are added as they go live.', 299, 'basic', false, 'm2'),
+  ('AICreator Module 3 — Avatars, Voice Cloning & Lipsync: The Free Stack',                      'Prebooked module. Lessons are added as they go live.', 299, 'basic', false, 'm3'),
+  ('AICreator — Full Package (all 3 modules)',                                                   'Bundle price row. Buyers receive Modules 1-3.',        799, 'basic', false, 'full')
 ON CONFLICT (prebook_key) DO NOTHING;
 
 -- 3) Prebookings: a paid booking that exists before the buyer has an account

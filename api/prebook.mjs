@@ -3,8 +3,8 @@
 import crypto from 'node:crypto';
 import { cors, sb, razorpayOrder, readJson } from './_lib.mjs';
 
-const MODULE_KEYS = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'];
-const VALID_KEY = /^(m[1-8]|full)$/;
+const MODULE_KEYS = ['m1', 'm2', 'm3'];
+const VALID_KEY = /^(m[1-3]|full)$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default async function handler(req, res) {
